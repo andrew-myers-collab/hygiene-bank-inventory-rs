@@ -1,5 +1,7 @@
 # hygiene-bank-inventory-rs
 
+[![ci](https://github.com/andrew-myers-collab/hygiene-bank-inventory-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/hygiene-bank-inventory-rs/actions/workflows/ci.yml)
+
 A hygiene bank gives out diapers and personal care items. It often runs out of one size while another size sits on the shelf. This tool keeps stock by item and size, applies the visit limits, and prints a low-stock report that says what to ask donors for. It is a Rust port of the Python project `hygiene-bank-inventory`, with the same rules, message codes, rounding, and exit codes, so that a reader can compare the two implementations. It uses only the Rust standard library.
 
 ## Quick start
