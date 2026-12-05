@@ -1,0 +1,17 @@
+[package]
+name = "hygiene-bank-inventory"
+version = "0.1.0"
+edition = "2021"
+description = "Hygiene bank stock by item and size, visit limits, and a low-stock report (Rust port)."
+license = "MIT"
+publish = false
+
+[lib]
+name = "hygiene_bank_inventory"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hygiene"
+path = "src/main.rs"
+
+[dependencies]

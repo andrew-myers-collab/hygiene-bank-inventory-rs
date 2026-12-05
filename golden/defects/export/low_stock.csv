@@ -1,0 +1,19 @@
+status,item,size,stock,weekly_use,cover_weeks,sentence
+OUT,diapers,1,0,0.75,0.0,Diapers size 1. Size 2 has plenty (36 weeks).
+OUT,toothpaste,,0,0.5,0.0,Toothpaste.
+OUT,diapers,N,0,0.0,,Diapers size N.
+OUT,diapers,4,0,0.0,,Diapers size 4.
+OUT,diapers,5,0,0.0,,Diapers size 5.
+OUT,diapers,6,0,0.0,,Diapers size 6.
+OUT,pull-ups,3T-4T,0,0.0,,Pull-ups size 3T-4T.
+OUT,pull-ups,4T-5T,0,0.0,,Pull-ups size 4T-5T.
+OUT,pads,regular,0,0.0,,Pads size regular.
+OUT,pads,overnight,0,0.0,,Pads size overnight.
+OUT,soap,,0,0.0,,Soap.
+OUT,adult briefs,S,0,0.0,,Adult briefs size S.
+OUT,adult briefs,M,0,0.0,,Adult briefs size M.
+OUT,adult briefs,L,0,0.0,,Adult briefs size L.
+OUT,adult briefs,XL,0,0.0,,Adult briefs size XL.
+LOW,diapers,3,1,1.0,1.0,"Diapers size 3: 1 pack left, about 1.0 weeks. Ask donors for size 3."
+LOW,wipes,,9,0.0,,"Wipes: 9 packs left, no recent use. Ask donors for wipes."
+LOW,shampoo,,1,0.0,,"Shampoo: 1 pack left, no recent use. Ask donors for shampoo."

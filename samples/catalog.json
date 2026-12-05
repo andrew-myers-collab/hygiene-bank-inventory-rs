@@ -1,0 +1,12 @@
+{
+  "items": [
+    {"name": "diapers", "sizes": ["N", "1", "2", "3", "4", "5", "6"], "unit": "pack"},
+    {"name": "pull-ups", "sizes": ["3T-4T", "4T-5T"], "unit": "pack"},
+    {"name": "wipes", "sizes": [], "unit": "pack"},
+    {"name": "pads", "sizes": ["regular", "overnight"], "unit": "pack"},
+    {"name": "soap", "sizes": [], "unit": "pack"},
+    {"name": "toothpaste", "sizes": [], "unit": "pack"},
+    {"name": "shampoo", "sizes": [], "unit": "pack"},
+    {"name": "adult briefs", "sizes": ["S", "M", "L", "XL"], "unit": "pack"}
+  ]
+}

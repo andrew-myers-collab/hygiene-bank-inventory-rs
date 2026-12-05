@@ -1,0 +1,32 @@
+# Clean case: full stock, gifts inside the limits, nothing low.
+--today 2026-05-01 init
+--today 2026-05-01 catalog
+--today 2026-05-01 receive diapers --size N --qty 30 --source "spring drive"
+--today 2026-05-01 receive diapers --size 1 --qty 30
+--today 2026-05-01 receive diapers --size 2 --qty 30
+--today 2026-05-01 receive diapers --size 3 --qty 30
+--today 2026-05-01 receive diapers --size 4 --qty 30
+--today 2026-05-01 receive diapers --size 5 --qty 30
+--today 2026-05-01 receive diapers --size 6 --qty 30
+--today 2026-05-01 receive pull-ups --size 3T-4T --qty 30
+--today 2026-05-01 receive pull-ups --size 4T-5T --qty 30
+--today 2026-05-01 receive wipes --qty 30
+--today 2026-05-01 receive pads --size regular --qty 30
+--today 2026-05-01 receive pads --size overnight --qty 30
+--today 2026-05-01 receive soap --qty 30
+--today 2026-05-01 receive toothpaste --qty 30
+--today 2026-05-01 receive shampoo --qty 30
+--today 2026-05-01 receive "adult briefs" --size S --qty 30
+--today 2026-05-01 receive "adult briefs" --size M --qty 30
+--today 2026-05-01 receive "adult briefs" --size L --qty 30
+--today 2026-05-01 receive "adult briefs" --size XL --qty 30
+--today 2026-05-20 give H-0001 diapers --size 3 --qty 2
+--today 2026-05-21 give H-0002 wipes --qty 2
+--today 2026-05-22 give H-0003 "adult briefs" --size M --qty 1
+--today 2026-05-25 give H-0001 soap --qty 2
+--today 2026-06-01 give H-0001 soap --qty 2
+--today 2026-06-01 adjust shampoo --count 29 --reason "shelf recount"
+--today 2026-06-01 stock
+--today 2026-06-01 low-stock
+--today 2026-06-01 visits
+--today 2026-06-01 export --out {out}

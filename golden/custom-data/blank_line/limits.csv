@@ -1,0 +1,4 @@
+item,size,max_per_visit,min_days_between,min_stock_packs
+soap,,1,7,1
+
+socks,L,1,-7,1

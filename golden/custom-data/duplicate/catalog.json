@@ -1,0 +1,7 @@
+{
+  "items": [
+    {"name": "soap", "sizes": [], "unit": "pack"},
+    {"name": "socks", "sizes": ["S", "L"], "unit": "pack"},
+    {"name": "towels", "sizes": [], "unit": "pack"}
+  ]
+}

@@ -1,0 +1,15 @@
+move_id,ts,item,size,delta,kind,ref
+1,2026-05-01,diapers,1,3,receive,
+2,2026-05-01,diapers,2,40,receive,
+3,2026-05-01,diapers,3,12,receive,
+4,2026-05-01,toothpaste,,2,receive,
+5,2026-05-01,wipes,,9,receive,
+6,2026-05-01,shampoo,,1,receive,
+7,2026-05-10,diapers,1,-2,give,visit 1
+8,2026-05-12,diapers,1,-1,give,visit 2
+9,2026-05-20,diapers,3,-2,give,visit 3
+10,2026-05-30,diapers,2,-2,give,visit 4
+11,2026-05-31,diapers,2,-2,give,visit 5
+12,2026-05-28,diapers,3,-2,give,visit 6
+13,2026-05-30,toothpaste,,-2,give,visit 7
+14,2026-06-01,diapers,3,-7,adjust,recount

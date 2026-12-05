@@ -1,0 +1,125 @@
+$ --today 2026-05-01 init
+Database ready: {db}
+[exit] 0
+$ --today 2026-05-01 catalog
+diapers: N, 1, 2, 3, 4, 5, 6
+pull-ups: 3T-4T, 4T-5T
+wipes: no sizes
+pads: regular, overnight
+soap: no sizes
+toothpaste: no sizes
+shampoo: no sizes
+adult briefs: S, M, L, XL
+[exit] 0
+$ --today 2026-05-01 receive diapers --size N --qty 30 --source "spring drive"
+Received 30 packs of diapers size n. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive diapers --size 1 --qty 30
+Received 30 packs of diapers size 1. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive diapers --size 2 --qty 30
+Received 30 packs of diapers size 2. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive diapers --size 3 --qty 30
+Received 30 packs of diapers size 3. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive diapers --size 4 --qty 30
+Received 30 packs of diapers size 4. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive diapers --size 5 --qty 30
+Received 30 packs of diapers size 5. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive diapers --size 6 --qty 30
+Received 30 packs of diapers size 6. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive pull-ups --size 3T-4T --qty 30
+Received 30 packs of pull-ups size 3t-4t. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive pull-ups --size 4T-5T --qty 30
+Received 30 packs of pull-ups size 4t-5t. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive wipes --qty 30
+Received 30 packs of wipes. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive pads --size regular --qty 30
+Received 30 packs of pads size regular. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive pads --size overnight --qty 30
+Received 30 packs of pads size overnight. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive soap --qty 30
+Received 30 packs of soap. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive toothpaste --qty 30
+Received 30 packs of toothpaste. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive shampoo --qty 30
+Received 30 packs of shampoo. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive "adult briefs" --size S --qty 30
+Received 30 packs of adult briefs size s. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive "adult briefs" --size M --qty 30
+Received 30 packs of adult briefs size m. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive "adult briefs" --size L --qty 30
+Received 30 packs of adult briefs size l. Stock is now 30.
+[exit] 0
+$ --today 2026-05-01 receive "adult briefs" --size XL --qty 30
+Received 30 packs of adult briefs size xl. Stock is now 30.
+[exit] 0
+$ --today 2026-05-20 give H-0001 diapers --size 3 --qty 2
+Gave 2 of 2 packs of diapers size 3 to H-0001.
+[exit] 0
+$ --today 2026-05-21 give H-0002 wipes --qty 2
+Gave 2 of 2 packs of wipes to H-0002.
+[exit] 0
+$ --today 2026-05-22 give H-0003 "adult briefs" --size M --qty 1
+Gave 1 of 1 packs of adult briefs size m to H-0003.
+[exit] 0
+$ --today 2026-05-25 give H-0001 soap --qty 2
+Gave 2 of 2 packs of soap to H-0001.
+[exit] 0
+$ --today 2026-06-01 give H-0001 soap --qty 2
+Gave 2 of 2 packs of soap to H-0001.
+[exit] 0
+$ --today 2026-06-01 adjust shampoo --count 29 --reason "shelf recount"
+Stock set to 29 (change -1).
+[exit] 0
+$ --today 2026-06-01 stock
+Item          Size       Packs
+diapers       N             30
+diapers       1             30
+diapers       2             30
+diapers       3             28
+diapers       4             30
+diapers       5             30
+diapers       6             30
+pull-ups      3T-4T         30
+pull-ups      4T-5T         30
+wipes         -             28
+pads          regular       30
+pads          overnight     30
+soap          -             26
+toothpaste    -             30
+shampoo       -             29
+adult briefs  S             30
+adult briefs  M             29
+adult briefs  L             30
+adult briefs  XL            30
+[exit] 0
+$ --today 2026-06-01 low-stock
+Nothing is low.
+[exit] 0
+$ --today 2026-06-01 visits
+Date    Household  Item                      Packs
+May 20  H-0001     Diapers size 3                2
+May 21  H-0002     Wipes                         2
+May 22  H-0003     Adult briefs size M           1
+May 25  H-0001     Soap                          2
+Jun 01  H-0001     Soap                          2
+Visits: 5. Overrides: 0.
+[exit] 0
+$ --today 2026-06-01 export --out {out}
+Wrote low_stock.csv, stock.csv, stock_moves.csv, visits.csv to {out}
+[exit] 0

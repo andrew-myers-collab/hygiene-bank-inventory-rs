@@ -1,0 +1,212 @@
+$ --today 2026-05-01 receive diapers --size 1 --qty 3
+Received 3 packs of diapers size 1. Stock is now 3.
+[exit] 0
+$ --today 2026-05-01 receive diapers --size 2 --qty 40
+Received 40 packs of diapers size 2. Stock is now 40.
+[exit] 0
+$ --today 2026-05-01 receive diapers --size 3 --qty 12
+Received 12 packs of diapers size 3. Stock is now 12.
+[exit] 0
+$ --today 2026-05-01 receive toothpaste --qty 2
+Received 2 packs of toothpaste. Stock is now 2.
+[exit] 0
+$ --today 2026-05-01 receive wipes --qty 9
+Received 9 packs of wipes. Stock is now 9.
+[exit] 0
+$ --today 2026-05-01 receive shampoo --qty 1
+Received 1 packs of shampoo. Stock is now 1.
+[exit] 0
+$ --today 2026-05-10 give H-0001 diapers --size 1 --qty 2
+Gave 2 of 2 packs of diapers size 1 to H-0001.
+[exit] 0
+$ --today 2026-05-12 give H-0002 diapers --size 1 --qty 2
+Gave 1 of 2 packs of diapers size 1 to H-0002.
+HYG001 Only 1 in stock. Allowed: 1.
+[exit] 1
+$ --today 2026-05-13 give H-0003 diapers --size 1 --qty 1
+HYG001 None in stock. Allowed: 0.
+[exit] 1
+$ --today 2026-05-20 give H-0001 diapers --size 3 --qty 5
+Gave 2 of 5 packs of diapers size 3 to H-0001.
+HYG007 The limit is 2 per visit. Allowed: 2.
+[exit] 1
+$ --today 2026-05-25 give H-0001 diapers --size 3 --qty 2
+HYG002 This household received this item on May 20; the next date is Jun 03. Allowed: 0.
+[exit] 1
+$ --today 2026-05-30 give H-0004 diapers --size 2 --qty 2
+Gave 2 of 2 packs of diapers size 2 to H-0004.
+[exit] 0
+$ --today 2026-05-31 give H-0005 diapers --size 2 --qty 2
+Gave 2 of 2 packs of diapers size 2 to H-0005.
+[exit] 0
+$ --today 2026-05-28 give H-0006 diapers --size 3 --qty 2
+Gave 2 of 2 packs of diapers size 3 to H-0006.
+[exit] 0
+$ --today 2026-05-30 give H-0007 toothpaste --qty 3 --force-note "coordinator approved extra"
+Gave 2 of 3 packs of toothpaste to H-0007. Override recorded.
+HYG001 Only 2 in stock. Allowed: 2.
+[exit] 1
+$ --today 2026-05-30 give H-0008 toothpaste --qty 1 --force-note "again"
+HYG001 None in stock. Allowed: 0.
+[exit] 1
+$ --today 2026-06-01 receive gum --qty 1
+[stderr] HYG003 Unknown item 'gum'. Valid items: diapers, pull-ups, wipes, pads, soap, toothpaste, shampoo, adult briefs
+[exit] 2
+$ --today 2026-06-01 receive diapers --size 9 --qty 1
+[stderr] HYG003 Unknown size '9' for diapers. Valid sizes: N, 1, 2, 3, 4, 5, 6
+[exit] 2
+$ --today 2026-06-01 receive wipes --size 2 --qty 1
+[stderr] HYG003 Wipes has no sizes; leave out --size
+[exit] 2
+$ --today 2026-06-01 give bad soap --qty 1
+[stderr] HYG004 Household code must look like H-0042 (H- and 3 to 6 digits)
+[exit] 2
+$ --today 2026-06-01 give H-12 soap --qty 1
+[stderr] HYG004 Household code must look like H-0042 (H- and 3 to 6 digits)
+[exit] 2
+$ --today 2026-06-01 receive soap --qty 0
+[stderr] HYG005 Quantity must be a whole number greater than 0
+[exit] 2
+$ --today 2026-06-01 receive soap --qty two
+[stderr] HYG005 Quantity must be a whole number greater than 0
+[exit] 2
+$ --today 2026-06-01 receive soap --qty -1
+[stderr] HYG005 Quantity must be a whole number greater than 0
+[exit] 2
+$ --today 2026-06-01 receive soap --qty 1.5
+[stderr] HYG005 Quantity must be a whole number greater than 0
+[exit] 2
+$ --today 2026-06-01 give H-0009 diapers --size 2 --qty 1 --force-note ""
+[stderr] HYG005 The override note cannot be empty
+[exit] 2
+$ --today 2026-06-01 adjust soap --count x --reason recount
+[stderr] HYG005 Count must be a whole number, 0 or more
+[exit] 2
+$ --today 2026-06-01 adjust soap --count 4 --reason "  "
+[stderr] HYG008 A reason is required for an adjustment
+[exit] 2
+$ --today 2026-06-01 adjust diapers --size 3 --count 1 --reason recount
+Stock set to 1 (change -7).
+[exit] 0
+$ --today 2026-06-01 stock
+Item          Size       Packs
+diapers       N              0
+diapers       1              0
+diapers       2             36
+diapers       3              1
+diapers       4              0
+diapers       5              0
+diapers       6              0
+pull-ups      3T-4T          0
+pull-ups      4T-5T          0
+wipes         -              9
+pads          regular        0
+pads          overnight      0
+soap          -              0
+toothpaste    -              0
+shampoo       -              1
+adult briefs  S              0
+adult briefs  M              0
+adult briefs  L              0
+adult briefs  XL             0
+[exit] 0
+$ --today 2026-06-01 low-stock
+OUT       Diapers size 1. Size 2 has plenty (36 weeks).
+          stock 0, weekly use 0.75, cover 0.0 weeks
+OUT       Toothpaste.
+          stock 0, weekly use 0.50, cover 0.0 weeks
+OUT       Diapers size N.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 4.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 5.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 6.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 3T-4T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 4T-5T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size regular.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size overnight.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Soap.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size S.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size M.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size L.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size XL.
+          stock 0, weekly use 0.00, cover no recent use
+LOW       Diapers size 3: 1 pack left, about 1.0 weeks. Ask donors for size 3.
+          stock 1, weekly use 1.00, cover 1.0 weeks
+LOW       Wipes: 9 packs left, no recent use. Ask donors for wipes.
+          stock 9, weekly use 0.00, cover no recent use
+LOW       Shampoo: 1 pack left, no recent use. Ask donors for shampoo.
+          stock 1, weekly use 0.00, cover no recent use
+[exit] 0
+$ --today 2026-06-01 low-stock --weeks 12
+OUT       Diapers size 1. Size 2 has plenty (36 weeks).
+          stock 0, weekly use 0.75, cover 0.0 weeks
+OUT       Toothpaste.
+          stock 0, weekly use 0.50, cover 0.0 weeks
+OUT       Diapers size N.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 4.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 5.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 6.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 3T-4T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 4T-5T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size regular.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size overnight.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Soap.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size S.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size M.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size L.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size XL.
+          stock 0, weekly use 0.00, cover no recent use
+LOW       Diapers size 3: 1 pack left, about 1.0 weeks. Ask donors for size 3.
+          stock 1, weekly use 1.00, cover 1.0 weeks
+LOW       Wipes: 9 packs left, no recent use. Ask donors for wipes.
+          stock 9, weekly use 0.00, cover no recent use
+LOW       Shampoo: 1 pack left, no recent use. Ask donors for shampoo.
+          stock 1, weekly use 0.00, cover no recent use
+[exit] 0
+$ --today 2026-06-01 visits
+Date    Household  Item                      Packs
+May 10  H-0001     Diapers size 1                2
+May 12  H-0002     Diapers size 1                1
+May 20  H-0001     Diapers size 3                2
+May 28  H-0006     Diapers size 3                2
+May 30  H-0004     Diapers size 2                2
+May 30  H-0007     Toothpaste                    2
+        OVERRIDE: coordinator approved extra
+May 31  H-0005     Diapers size 2                2
+Visits: 7. Overrides: 1.
+[exit] 0
+$ --today 2026-06-01 visits --since 2026-05-28
+Date    Household  Item                      Packs
+May 28  H-0006     Diapers size 3                2
+May 30  H-0004     Diapers size 2                2
+May 30  H-0007     Toothpaste                    2
+        OVERRIDE: coordinator approved extra
+May 31  H-0005     Diapers size 2                2
+Visits: 4. Overrides: 1.
+[exit] 0
+$ --today 2026-06-01 export --out {out}
+Wrote low_stock.csv, stock.csv, stock_moves.csv, visits.csv to {out}
+[exit] 0

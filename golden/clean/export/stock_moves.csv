@@ -1,0 +1,26 @@
+move_id,ts,item,size,delta,kind,ref
+1,2026-05-01,diapers,N,30,receive,spring drive
+2,2026-05-01,diapers,1,30,receive,
+3,2026-05-01,diapers,2,30,receive,
+4,2026-05-01,diapers,3,30,receive,
+5,2026-05-01,diapers,4,30,receive,
+6,2026-05-01,diapers,5,30,receive,
+7,2026-05-01,diapers,6,30,receive,
+8,2026-05-01,pull-ups,3T-4T,30,receive,
+9,2026-05-01,pull-ups,4T-5T,30,receive,
+10,2026-05-01,wipes,,30,receive,
+11,2026-05-01,pads,regular,30,receive,
+12,2026-05-01,pads,overnight,30,receive,
+13,2026-05-01,soap,,30,receive,
+14,2026-05-01,toothpaste,,30,receive,
+15,2026-05-01,shampoo,,30,receive,
+16,2026-05-01,adult briefs,S,30,receive,
+17,2026-05-01,adult briefs,M,30,receive,
+18,2026-05-01,adult briefs,L,30,receive,
+19,2026-05-01,adult briefs,XL,30,receive,
+20,2026-05-20,diapers,3,-2,give,visit 1
+21,2026-05-21,wipes,,-2,give,visit 2
+22,2026-05-22,adult briefs,M,-1,give,visit 3
+23,2026-05-25,soap,,-2,give,visit 4
+24,2026-06-01,soap,,-2,give,visit 5
+25,2026-06-01,shampoo,,-1,adjust,shelf recount

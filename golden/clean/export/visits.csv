@@ -1,0 +1,6 @@
+visit_id,ts,household,item,size,qty,override,note
+1,2026-05-20,H-0001,diapers,3,2,0,
+2,2026-05-21,H-0002,wipes,,2,0,
+3,2026-05-22,H-0003,adult briefs,M,1,0,
+4,2026-05-25,H-0001,soap,,2,0,
+5,2026-06-01,H-0001,soap,,2,0,

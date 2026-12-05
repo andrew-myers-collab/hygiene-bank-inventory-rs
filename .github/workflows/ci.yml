@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      # GitHub-hosted runners ship with rustup; make sure stable is current.
+      - name: Set up Rust
+        run: rustup update stable && rustup default stable
+      - name: Build
+        run: cargo build --verbose
+      - name: Test
+        run: cargo test --verbose
+      - name: Run demo
+        run: cargo run --quiet -- demo
+      # Linux only: write sample outputs (synthetic data) and upload them as the "samples" artifact.
+      - name: Write sample outputs
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p ci-out
+          cargo run --quiet -- demo > ci-out/demo-output.txt
+          cargo run --quiet -- --db ci-out/ci.db --today 2026-06-01 receive diapers --size 3 --qty 4
+          cargo run --quiet -- --db ci-out/ci.db --today 2026-06-01 give H-0042 diapers --size 3 --qty 2
+          cargo run --quiet -- --db ci-out/ci.db --today 2026-06-01 low-stock > ci-out/low-stock.txt
+          cargo run --quiet -- --db ci-out/ci.db --today 2026-06-01 export --out ci-out/export
+          cat ci-out/demo-output.txt
+      - name: Upload sample outputs
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: samples
+          path: ci-out/

@@ -1,0 +1,6 @@
+$ demo
+Hygiene bank, today Jun 01, 2026
+OUT       Diapers size 1. Size 2 has plenty (12 weeks).
+LOW       Diapers size 3: 6 packs left, about 1.4 weeks. Ask donors for size 3.
+H-0007 cannot take wipes today: last visit May 25, next date Jun 08.
+[exit] 0

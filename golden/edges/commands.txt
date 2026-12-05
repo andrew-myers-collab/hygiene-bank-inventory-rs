@@ -1,0 +1,33 @@
+# Edge cases: window day 13 and 14, use window day 27 and 28, 8 weeks exactly, case and space in names, usage errors.
+--today 2026-01-01 receive diapers --size 3 --qty 20
+--today 2026-01-01 receive soap --qty 100
+--today 2026-01-01 receive diapers --size 2 --qty 9
+--today 2026-05-18 give H-0001 diapers --size 3 --qty 2
+--today 2026-06-01 give H-0001 diapers --size 3 --qty 2
+--today 2026-05-19 give H-0002 diapers --size 3 --qty 2
+--today 2026-06-01 give H-0002 diapers --size 3 --qty 2
+--today 2026-06-02 give H-0002 diapers --size 3 --qty 2
+--today 2026-05-04 give H-0010 soap --qty 2
+--today 2026-05-05 give H-0011 soap --qty 2
+--today 2026-06-01 give H-0012 soap --qty 2
+--today 2026-05-30 give H-0001 diapers --size 2 --qty 1
+--today 2026-05-31 give H-0002 diapers --size 2 --qty 2
+--today 2026-06-01 give H-123 " Diapers " --size n --qty 1
+--today 2026-06-01 receive " Diapers " --size n --qty 1
+--today 2026-06-01 receive "ADULT BRIEFS" --size xl --qty 1
+--today 2026-06-01 give H-123456 "adult briefs" --size XL --qty 1
+--today 2026-06-01 give H-1234567 soap --qty 1
+--today 2026-06-01 give h-0001 soap --qty 1
+--today 2026-06-01 adjust soap --count 94 --reason "no change"
+--today 2026-06-01 adjust soap --count 007 --reason "count with zeros"
+--today June stock
+--today 2026-02-30 stock
+--today 2026-06-01 low-stock --weeks abc
+--today 2026-06-01 low-stock --weeks 0.5
+--today 2026-06-01 frobnicate
+--today 2026-06-01 give H-0001 soap
+--today 2026-06-01 receive shampoo --qty 1
+--today 2026-06-01 low-stock
+--today 2026-06-01 low-stock --weeks 3
+--today 2026-06-02 visits --since 2026-06-01
+--today 2026-06-01 export --out {out}

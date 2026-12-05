@@ -1,0 +1,25 @@
+# Custom data folder: an item with no limit row, a 30-day window, and bad limits files (HYG006).
+--data {case}/data_ok --today 2026-03-01 catalog
+--data {case}/data_ok --today 2026-03-01 receive towels --qty 50
+--data {case}/data_ok --today 2026-03-01 give H-0100 towels --qty 20
+--data {case}/data_ok --today 2026-03-02 give H-0100 towels --qty 20
+--data {case}/data_ok --today 2026-03-01 receive socks --size S --qty 4
+--data {case}/data_ok --today 2026-03-01 give H-0100 socks --size s --qty 2
+--data {case}/data_ok --today 2026-03-20 give H-0100 socks --size S --qty 1
+--data {case}/data_ok --today 2026-03-31 give H-0100 socks --size S --qty 1
+--data {case}/data_ok --today 2026-03-31 receive soap --qty 6
+--data {case}/data_ok --today 2026-03-31 give H-0200 soap --qty 9
+--data {case}/data_ok --today 2026-03-31 stock
+--data {case}/data_ok --today 2026-03-31 low-stock
+--data {case}/data_ok --today 2026-03-31 visits
+--data {case}/bad_header --today 2026-03-31 stock
+--data {case}/bad_header --today 2026-03-31 catalog
+--data {case}/bad_item --today 2026-03-31 stock
+--data {case}/bad_size --today 2026-03-31 stock
+--data {case}/bad_number --today 2026-03-31 stock
+--data {case}/zero_max --today 2026-03-31 stock
+--data {case}/duplicate --today 2026-03-31 stock
+--data {case}/empty_file --today 2026-03-31 stock
+--data {case}/short_row --today 2026-03-31 stock
+--data {case}/blank_line --today 2026-03-31 stock
+--data {case}/size_on_plain --today 2026-03-31 stock

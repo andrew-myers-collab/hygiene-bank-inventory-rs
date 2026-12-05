@@ -1,0 +1,91 @@
+$ --data {case}/data_ok --today 2026-03-01 catalog
+soap: no sizes
+socks: S, L
+towels: no sizes
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-01 receive towels --qty 50
+Received 50 packs of towels. Stock is now 50.
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-01 give H-0100 towels --qty 20
+Gave 20 of 20 packs of towels to H-0100.
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-02 give H-0100 towels --qty 20
+Gave 20 of 20 packs of towels to H-0100.
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-01 receive socks --size S --qty 4
+Received 4 packs of socks size s. Stock is now 4.
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-01 give H-0100 socks --size s --qty 2
+Gave 1 of 2 packs of socks size s to H-0100.
+HYG007 The limit is 1 per visit. Allowed: 1.
+[exit] 1
+$ --data {case}/data_ok --today 2026-03-20 give H-0100 socks --size S --qty 1
+HYG002 This household received this item on Mar 01; the next date is Mar 31. Allowed: 0.
+[exit] 1
+$ --data {case}/data_ok --today 2026-03-31 give H-0100 socks --size S --qty 1
+Gave 1 of 1 packs of socks size s to H-0100.
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-31 receive soap --qty 6
+Received 6 packs of soap. Stock is now 6.
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-31 give H-0200 soap --qty 9
+Gave 3 of 9 packs of soap to H-0200.
+HYG007 The limit is 3 per visit. Allowed: 3.
+[exit] 1
+$ --data {case}/data_ok --today 2026-03-31 stock
+Item          Size       Packs
+soap          -              3
+socks         S              2
+socks         L              0
+towels        -             10
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-31 low-stock
+OUT       Socks size L.
+          stock 0, weekly use 0.00, cover no recent use
+LOW       Soap: 3 packs left, about 4.0 weeks. Ask donors for soap.
+          stock 3, weekly use 0.75, cover 4.0 weeks
+[exit] 0
+$ --data {case}/data_ok --today 2026-03-31 visits
+Date    Household  Item                      Packs
+Mar 01  H-0100     Towels                       20
+Mar 01  H-0100     Socks size S                  1
+Mar 02  H-0100     Towels                       20
+Mar 31  H-0100     Socks size S                  1
+Mar 31  H-0200     Soap                          3
+Visits: 5. Overrides: 0.
+[exit] 0
+$ --data {case}/bad_header --today 2026-03-31 stock
+[stderr] HYG006 Limits file header must be: item,size,max_per_visit,min_days_between,min_stock_packs
+[exit] 2
+$ --data {case}/bad_header --today 2026-03-31 catalog
+soap: no sizes
+socks: S, L
+towels: no sizes
+[exit] 0
+$ --data {case}/bad_item --today 2026-03-31 stock
+[stderr] HYG006 Limits file line 2: unknown item 'gum'. Valid items: soap, socks, towels
+[exit] 2
+$ --data {case}/bad_size --today 2026-03-31 stock
+[stderr] HYG006 Limits file line 2: unknown size 'XL' for socks. Valid sizes: S, L
+[exit] 2
+$ --data {case}/bad_number --today 2026-03-31 stock
+[stderr] HYG006 Limits file line 2: max_per_visit must be a whole number
+[exit] 2
+$ --data {case}/zero_max --today 2026-03-31 stock
+[stderr] HYG006 Limits file line 2: max_per_visit must be 1 or more
+[exit] 2
+$ --data {case}/duplicate --today 2026-03-31 stock
+[stderr] HYG006 Limits file line 4: duplicate row for soap
+[exit] 2
+$ --data {case}/empty_file --today 2026-03-31 stock
+[stderr] HYG006 Limits file header must be: item,size,max_per_visit,min_days_between,min_stock_packs
+[exit] 2
+$ --data {case}/short_row --today 2026-03-31 stock
+[stderr] HYG006 Limits file line 2: max_per_visit must be a whole number
+[exit] 2
+$ --data {case}/blank_line --today 2026-03-31 stock
+[stderr] HYG006 Limits file line 4: min_days_between must be a whole number
+[exit] 2
+$ --data {case}/size_on_plain --today 2026-03-31 stock
+[stderr] HYG006 Limits file line 2: soap has no sizes; leave out --size
+[exit] 2

@@ -1,0 +1,36 @@
+# Planted defects: each HYG code, OUT and LOW rows, an override.
+--today 2026-05-01 receive diapers --size 1 --qty 3
+--today 2026-05-01 receive diapers --size 2 --qty 40
+--today 2026-05-01 receive diapers --size 3 --qty 12
+--today 2026-05-01 receive toothpaste --qty 2
+--today 2026-05-01 receive wipes --qty 9
+--today 2026-05-01 receive shampoo --qty 1
+--today 2026-05-10 give H-0001 diapers --size 1 --qty 2
+--today 2026-05-12 give H-0002 diapers --size 1 --qty 2
+--today 2026-05-13 give H-0003 diapers --size 1 --qty 1
+--today 2026-05-20 give H-0001 diapers --size 3 --qty 5
+--today 2026-05-25 give H-0001 diapers --size 3 --qty 2
+--today 2026-05-30 give H-0004 diapers --size 2 --qty 2
+--today 2026-05-31 give H-0005 diapers --size 2 --qty 2
+--today 2026-05-28 give H-0006 diapers --size 3 --qty 2
+--today 2026-05-30 give H-0007 toothpaste --qty 3 --force-note "coordinator approved extra"
+--today 2026-05-30 give H-0008 toothpaste --qty 1 --force-note "again"
+--today 2026-06-01 receive gum --qty 1
+--today 2026-06-01 receive diapers --size 9 --qty 1
+--today 2026-06-01 receive wipes --size 2 --qty 1
+--today 2026-06-01 give bad soap --qty 1
+--today 2026-06-01 give H-12 soap --qty 1
+--today 2026-06-01 receive soap --qty 0
+--today 2026-06-01 receive soap --qty two
+--today 2026-06-01 receive soap --qty -1
+--today 2026-06-01 receive soap --qty 1.5
+--today 2026-06-01 give H-0009 diapers --size 2 --qty 1 --force-note ""
+--today 2026-06-01 adjust soap --count x --reason recount
+--today 2026-06-01 adjust soap --count 4 --reason "  "
+--today 2026-06-01 adjust diapers --size 3 --count 1 --reason recount
+--today 2026-06-01 stock
+--today 2026-06-01 low-stock
+--today 2026-06-01 low-stock --weeks 12
+--today 2026-06-01 visits
+--today 2026-06-01 visits --since 2026-05-28
+--today 2026-06-01 export --out {out}

@@ -1,0 +1,206 @@
+$ --today 2026-01-01 receive diapers --size 3 --qty 20
+Received 20 packs of diapers size 3. Stock is now 20.
+[exit] 0
+$ --today 2026-01-01 receive soap --qty 100
+Received 100 packs of soap. Stock is now 100.
+[exit] 0
+$ --today 2026-01-01 receive diapers --size 2 --qty 9
+Received 9 packs of diapers size 2. Stock is now 9.
+[exit] 0
+$ --today 2026-05-18 give H-0001 diapers --size 3 --qty 2
+Gave 2 of 2 packs of diapers size 3 to H-0001.
+[exit] 0
+$ --today 2026-06-01 give H-0001 diapers --size 3 --qty 2
+Gave 2 of 2 packs of diapers size 3 to H-0001.
+[exit] 0
+$ --today 2026-05-19 give H-0002 diapers --size 3 --qty 2
+Gave 2 of 2 packs of diapers size 3 to H-0002.
+[exit] 0
+$ --today 2026-06-01 give H-0002 diapers --size 3 --qty 2
+HYG002 This household received this item on May 19; the next date is Jun 02. Allowed: 0.
+[exit] 1
+$ --today 2026-06-02 give H-0002 diapers --size 3 --qty 2
+Gave 2 of 2 packs of diapers size 3 to H-0002.
+[exit] 0
+$ --today 2026-05-04 give H-0010 soap --qty 2
+Gave 2 of 2 packs of soap to H-0010.
+[exit] 0
+$ --today 2026-05-05 give H-0011 soap --qty 2
+Gave 2 of 2 packs of soap to H-0011.
+[exit] 0
+$ --today 2026-06-01 give H-0012 soap --qty 2
+Gave 2 of 2 packs of soap to H-0012.
+[exit] 0
+$ --today 2026-05-30 give H-0001 diapers --size 2 --qty 1
+Gave 1 of 1 packs of diapers size 2 to H-0001.
+[exit] 0
+$ --today 2026-05-31 give H-0002 diapers --size 2 --qty 2
+Gave 2 of 2 packs of diapers size 2 to H-0002.
+[exit] 0
+$ --today 2026-06-01 give H-123 " Diapers " --size n --qty 1
+HYG001 None in stock. Allowed: 0.
+[exit] 1
+$ --today 2026-06-01 receive " Diapers " --size n --qty 1
+Received 1 packs of diapers size n. Stock is now 1.
+[exit] 0
+$ --today 2026-06-01 receive "ADULT BRIEFS" --size xl --qty 1
+Received 1 packs of adult briefs size xl. Stock is now 1.
+[exit] 0
+$ --today 2026-06-01 give H-123456 "adult briefs" --size XL --qty 1
+Gave 1 of 1 packs of adult briefs size xl to H-123456.
+[exit] 0
+$ --today 2026-06-01 give H-1234567 soap --qty 1
+[stderr] HYG004 Household code must look like H-0042 (H- and 3 to 6 digits)
+[exit] 2
+$ --today 2026-06-01 give h-0001 soap --qty 1
+[stderr] HYG004 Household code must look like H-0042 (H- and 3 to 6 digits)
+[exit] 2
+$ --today 2026-06-01 adjust soap --count 94 --reason "no change"
+Stock set to 94 (change +0).
+[exit] 0
+$ --today 2026-06-01 adjust soap --count 007 --reason "count with zeros"
+Stock set to 007 (change -87).
+[exit] 0
+$ --today June stock
+[stderr] usage error
+[exit] 2
+$ --today 2026-02-30 stock
+[stderr] usage error
+[exit] 2
+$ --today 2026-06-01 low-stock --weeks abc
+[stderr] usage error
+[exit] 2
+$ --today 2026-06-01 low-stock --weeks 0.5
+OUT       Adult briefs size XL.
+          stock 0, weekly use 0.25, cover 0.0 weeks
+OUT       Diapers size 1. Size N has plenty (no recent use).
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 4.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 5.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 6.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 3T-4T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 4T-5T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Wipes.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size regular.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size overnight.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Toothpaste.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Shampoo.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size S.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size M.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size L.
+          stock 0, weekly use 0.00, cover no recent use
+LOW       Soap: 7 packs left, about 7.0 weeks. Ask donors for soap.
+          stock 7, weekly use 1.00, cover 7.0 weeks
+LOW       Diapers size 2: 6 packs left, about 8.0 weeks. Ask donors for size 2.
+          stock 6, weekly use 0.75, cover 8.0 weeks
+LOW       Diapers size N: 1 pack left, no recent use. Ask donors for size N.
+          stock 1, weekly use 0.00, cover no recent use
+[exit] 0
+$ --today 2026-06-01 frobnicate
+[stderr] usage error
+[exit] 2
+$ --today 2026-06-01 give H-0001 soap
+[stderr] usage error
+[exit] 2
+$ --today 2026-06-01 receive shampoo --qty 1
+Received 1 packs of shampoo. Stock is now 1.
+[exit] 0
+$ --today 2026-06-01 low-stock
+OUT       Adult briefs size XL.
+          stock 0, weekly use 0.25, cover 0.0 weeks
+OUT       Diapers size 1. Size N has plenty (no recent use).
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 4.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 5.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 6.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 3T-4T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 4T-5T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Wipes.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size regular.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size overnight.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Toothpaste.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size S.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size M.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size L.
+          stock 0, weekly use 0.00, cover no recent use
+LOW       Soap: 7 packs left, about 7.0 weeks. Ask donors for soap.
+          stock 7, weekly use 1.00, cover 7.0 weeks
+LOW       Diapers size 2: 6 packs left, about 8.0 weeks. Ask donors for size 2.
+          stock 6, weekly use 0.75, cover 8.0 weeks
+LOW       Diapers size N: 1 pack left, no recent use. Ask donors for size N.
+          stock 1, weekly use 0.00, cover no recent use
+LOW       Shampoo: 1 pack left, no recent use. Ask donors for shampoo.
+          stock 1, weekly use 0.00, cover no recent use
+[exit] 0
+$ --today 2026-06-01 low-stock --weeks 3
+OUT       Adult briefs size XL.
+          stock 0, weekly use 0.25, cover 0.0 weeks
+OUT       Diapers size 1. Size N has plenty (no recent use).
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 4.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 5.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Diapers size 6.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 3T-4T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pull-ups size 4T-5T.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Wipes.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size regular.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Pads size overnight.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Toothpaste.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size S.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size M.
+          stock 0, weekly use 0.00, cover no recent use
+OUT       Adult briefs size L.
+          stock 0, weekly use 0.00, cover no recent use
+LOW       Soap: 7 packs left, about 7.0 weeks. Ask donors for soap.
+          stock 7, weekly use 1.00, cover 7.0 weeks
+LOW       Diapers size 2: 6 packs left, about 8.0 weeks. Ask donors for size 2.
+          stock 6, weekly use 0.75, cover 8.0 weeks
+LOW       Diapers size N: 1 pack left, no recent use. Ask donors for size N.
+          stock 1, weekly use 0.00, cover no recent use
+LOW       Shampoo: 1 pack left, no recent use. Ask donors for shampoo.
+          stock 1, weekly use 0.00, cover no recent use
+[exit] 0
+$ --today 2026-06-02 visits --since 2026-06-01
+Date    Household  Item                      Packs
+Jun 01  H-0001     Diapers size 3                2
+Jun 01  H-0012     Soap                          2
+Jun 01  H-123456   Adult briefs size XL          1
+Jun 02  H-0002     Diapers size 3                2
+Visits: 4. Overrides: 0.
+[exit] 0
+$ --today 2026-06-01 export --out {out}
+Wrote low_stock.csv, stock.csv, stock_moves.csv, visits.csv to {out}
+[exit] 0

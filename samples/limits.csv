@@ -1,0 +1,20 @@
+item,size,max_per_visit,min_days_between,min_stock_packs
+diapers,N,2,14,4
+diapers,1,2,14,4
+diapers,2,2,14,10
+diapers,3,2,14,10
+diapers,4,2,14,10
+diapers,5,2,14,10
+diapers,6,2,14,10
+pull-ups,3T-4T,2,14,6
+pull-ups,4T-5T,2,14,6
+wipes,,2,14,10
+pads,regular,2,14,8
+pads,overnight,2,14,8
+soap,,2,7,10
+toothpaste,,1,7,10
+shampoo,,1,14,8
+adult briefs,S,1,14,4
+adult briefs,M,1,14,4
+adult briefs,L,1,14,4
+adult briefs,XL,1,14,4

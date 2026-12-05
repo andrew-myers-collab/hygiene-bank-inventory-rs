@@ -1,0 +1,8 @@
+visit_id,ts,household,item,size,qty,override,note
+1,2026-05-10,H-0001,diapers,1,2,0,
+2,2026-05-12,H-0002,diapers,1,1,0,
+3,2026-05-20,H-0001,diapers,3,2,0,
+6,2026-05-28,H-0006,diapers,3,2,0,
+4,2026-05-30,H-0004,diapers,2,2,0,
+7,2026-05-30,H-0007,toothpaste,,2,1,coordinator approved extra
+5,2026-05-31,H-0005,diapers,2,2,0,
